@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windsurf Sandbox</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="hotbar-overlay">
+        <div id="hotbar" class="slot-row"></div>
+    </div>
+    <div id="app">
+        <header>
+            <h1>Windsurf Sandbox</h1>
+            <p>A lightweight Terraria-inspired sandbox built with HTML5 canvas.</p>
+        </header>
+        <main id="ui-panels">
+            <section id="status" class="ui-panel">
+                <h2>Player</h2>
+                <div id="player-stats"></div>
+            </section>
+            <section id="inventory" class="ui-panel">
+                <h2>Inventory</h2>
+                <div id="bag" class="slot-grid"></div>
+            </section>
+            <section id="crafting" class="ui-panel">
+                <h2>Crafting</h2>
+                <div id="recipe-list"></div>
+            </section>
+            <section id="controls" class="ui-panel">
+                <h2>Controls</h2>
+                <ul>
+                    <li><span>Move</span> A / D or ← / →</li>
+                    <li><span>Jump</span> W or Space</li>
+                    <li><span>Mine</span> Left Mouse (hold)</li>
+                    <li><span>Place Block</span> Right Mouse</li>
+                    <li><span>Select Hotbar</span> 1-0</li>
+                    <li><span>Interact / Craft</span> Click recipe buttons</li>
+                    <li><span>Toggle Run</span> Shift</li>
+                </ul>
+            </section>
+            <section id="log" class="ui-panel">
+                <h2>Event Log</h2>
+                <ul id="log-entries"></ul>
+            </section>
+        </main>
+        <footer>
+            <small>Built with ❤️ by Cascade. Everything runs locally in your browser.</small>
+        </footer>
+    </div>
+    <script src="main.js" defer></script>
+</body>
+</html>

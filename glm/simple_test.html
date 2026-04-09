@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单游戏测试</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #87CEEB; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <script>
+        console.log("开始加载游戏...");
+
+        // 简化的游戏类用于测试
+        class SimpleGame {
+            constructor() {
+                console.log("初始化SimpleGame...");
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.TILE_SIZE = 32;
+                this.setupCanvas();
+                this.gameLoop();
+            }
+
+            setupCanvas() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                console.log("Canvas设置完成:", this.canvas.width, "x", this.canvas.height);
+            }
+
+            gameLoop() {
+                this.render();
+                requestAnimationFrame(() => this.gameLoop());
+            }
+
+            render() {
+                // 清空画布
+                this.ctx.fillStyle = '#87CEEB';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                // 绘制测试方块
+                this.ctx.fillStyle = '#8B4513';
+                for (let x = 0; x < 20; x++) {
+                    for (let y = 10; y < 20; y++) {
+                        this.ctx.fillRect(
+                            x * this.TILE_SIZE,
+                            y * this.TILE_SIZE,
+                            this.TILE_SIZE,
+                            this.TILE_SIZE
+                        );
+                    }
+                }
+
+                // 绘制玩家
+                this.ctx.fillStyle = '#FF6B6B';
+                this.ctx.fillRect(100, 200, 32, 48);
+
+                // 绘制文字
+                this.ctx.fillStyle = '#000000';
+                this.ctx.font = '20px Arial';
+                this.ctx.fillText('游戏测试中...', 50, 50);
+            }
+        }
+
+        // 等待DOM加载
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log("DOM加载完成，启动游戏...");
+            try {
+                const game = new SimpleGame();
+                console.log("游戏启动成功！");
+            } catch (error) {
+                console.error("游戏启动失败:", error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraria-Style Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="ui">
+            <div id="inventory">
+                <h3>Inventory</h3>
+                <div id="inventorySlots"></div>
+            </div>
+            <div id="playerStats">
+                <div id="health">Health: <span id="healthValue">100</span>/100</div>
+                <div id="blocks">Blocks: <span id="blockCount">0</span></div>
+            </div>
+        </div>
+        
+        <div id="controls">
+            <p>WASD to move, SPACE to jump, Mouse to aim</p>
+            <p>LEFT CLICK to mine, RIGHT CLICK to place block</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

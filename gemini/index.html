@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Terraria JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="debug-info">FPS: 0 | Coords: (0, 0)</div>
+        
+        <!-- 玩家状态栏 -->
+        <div id="player-stats">
+            <div id="hp-bar-container">
+                <div id="hp-bar-fill"></div>
+                <span id="hp-text">100/100</span>
+            </div>
+        </div>
+
+        <div id="inventory-bar">
+            <!-- 物品栏槽位将由 JS 动态生成 -->
+        </div>
+        
+        <!-- 制作菜单 -->
+        <div id="crafting-menu" class="hidden">
+            <div class="panel-header">制作 (Crafting) <span class="close-btn">[E] 关闭</span></div>
+            <div id="recipe-list">
+                <!-- 配方列表由 JS 生成 -->
+            </div>
+        </div>
+
+        <div id="controls-hint">
+            [WASD] 移动/跳跃 | [鼠标左键] 挖掘/攻击 | [鼠标右键] 放置 | [E] 制作 | [1-9] 选择物品
+        </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 脚本按顺序加载 -->
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

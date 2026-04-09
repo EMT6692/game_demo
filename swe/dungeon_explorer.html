@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全自动地牢探险模拟器</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-section {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #gameCanvas {
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: #000;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .stats {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .log-section {
+            width: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .log-content {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 600px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .log-turn {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .log-combat {
+            color: #ff6b6b;
+        }
+        
+        .log-move {
+            color: #4ecdc4;
+        }
+        
+        .log-treasure {
+            color: #ffd93d;
+        }
+        
+        h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .speed-control input {
+            width: 100px;
+        }
+        
+        .legend {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        .legend-item {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        
+        .legend-color {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 5px;
+            border: 1px solid #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-section">
+            <h2>地牢探险模拟器</h2>
+            <div class="controls">
+                <button id="startBtn">开始游戏</button>
+                <button id="pauseBtn" disabled>暂停</button>
+                <button id="resetBtn">重置</button>
+                <div class="speed-control">
+                    <label>速度:</label>
+                    <input type="range" id="speedSlider" min="50" max="1000" value="200">
+                    <span id="speedValue">200ms</span>
+                </div>
+            </div>
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            <div class="stats">
+                <div class="stat-item">
+                    <span>回合数:</span>
+                    <span id="turnCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>玩家 HP:</span>
+                    <span id="playerHP">100</span>
+                </div>
+                <div class="stat-item">
+                    <span>玩家攻击力:</span>
+                    <span id="playerAttack">10</span>
+                </div>
+                <div class="stat-item">
+                    <span>剩余敌人:</span>
+                    <span id="enemyCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>剩余宝箱:</span>
+                    <span id="chestCount">0</span>
+                </div>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #00ff00;"></span>
+                    <span>玩家</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ff0000;"></span>
+                    <span>敌人</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ffd700;"></span>
+                    <span>宝箱</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ffffff;"></span>
+                    <span>地面</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #000000;"></span>
+                    <span>墙壁</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log-section">
+            <h2>游戏日志</h2>
+            <div class="log-content" id="gameLog"></div>
+        </div>
+    </div>
+
+    <script>
+        // 游戏核心类将在下面实现
+        class Logger {
+            constructor(logElementId) {
+                this.logElement = document.getElementById(logElementId);
+                this.turn = 0;
+            }
+            
+            log(message, type = '') {
+                const entry = document.createElement('div');
+                entry.className = `log-entry ${type}`;
+                entry.textContent = message;
+                this.logElement.appendChild(entry);
+                this.logElement.scrollTop = this.logElement.scrollHeight;
+            }
+            
+            logTurn(message) {
+                this.turn++;
+                this.log(`[Turn ${this.turn}] ${message}`, 'log-turn');
+            }
+            
+            logCombat(message) {
+                this.log(message, 'log-combat');
+            }
+            
+            logMove(message) {
+                this.log(message, 'log-move');
+            }
+            
+            logTreasure(message) {
+                this.log(message, 'log-treasure');
+            }
+            
+            clear() {
+                this.logElement.innerHTML = '';
+                this.turn = 0;
+            }
+        }
+
+        class Map {
+            constructor(width, height) {
+                this.width = width;
+                this.height = height;
+                this.grid = [];
+                this.generate();
+            }
+            
+            generate() {
+                // 初始化随机地图
+                this.grid = Array(this.height).fill().map(() => 
+                    Array(this.width).fill().map(() => Math.random() < 0.45 ? 1 : 0)
+                );
+                
+                // 元胞自动机平滑
+                for (let i = 0; i < 5; i++) {
+                    this.smooth();
+                }
+                
+                // 确保边界是墙
+                for (let y = 0; y < this.height; y++) {
+                    this.grid[y][0] = 1;
+                    this.grid[y][this.width - 1] = 1;
+                }
+                for (let x = 0; x < this.width; x++) {
+                    this.grid[0][x] = 1;
+                    this.grid[this.height - 1][x] = 1;
+                }
+                
+                // 连通性检查和修复
+                this.ensureConnectivity();
+            }
+            
+            smooth() {
+                const newGrid = this.grid.map(row => [...row]);
+                
+                for (let y = 1; y < this.height - 1; y++) {
+                    for (let x = 1; x < this.width - 1; x++) {
+                        const wallCount = this.countAdjacentWalls(x, y);
+                        if (wallCount > 4) {
+                            newGrid[y][x] = 1;
+                        } else if (wallCount < 4) {
+                            newGrid[y][x] = 0;
+                        }
+                    }
+                }
+                
+                this.grid = newGrid;
+            }
+            
+            countAdjacentWalls(x, y) {
+                let count = 0;
+                for (let dy = -1; dy <= 1; dy++) {
+                    for (let dx = -1; dx <= 1; dx++) {
+                        if (x + dx >= 0 && x + dx < this.width && 
+                            y + dy >= 0 && y + dy < this.height) {
+                            if (this.grid[y + dy][x + dx] === 1) count++;
+                        }
+                    }
+                }
+                return count;
+            }
+            
+            ensureConnectivity() {
+                // 找到第一个空地作为起点
+                let startX = -1, startY = -1;
+                for (let y = 1; y < this.height - 1; y++) {
+                    for (let x = 1; x < this.width - 1; x++) {
+                        if (this.grid[y][x] === 0) {
+                            startX = x;
+                            startY = y;
+                            break;
+                        }
+                    }
+                    if (startX !== -1) break;
+                }
+                
+                if (startX === -1) return;
+                
+                // Flood Fill 标记连通区域
+                const visited = Array(this.height).fill().map(() => Array(this.width).fill(false));
+                const queue = [[startX, startY]];
+                visited[startY][startX] = true;
+                
+                while (queue.length > 0) {
+                    const [x, y] = queue.shift();
+                    
+                    for (let [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+                        const nx = x + dx;
+                        const ny = y + dy;
+                        
+                        if (nx > 0 && nx < this.width - 1 && 
+                            ny > 0 && ny < this.height - 1 && 
+                            !visited[ny][nx] && this.grid[ny][nx] === 0) {
+                            visited[ny][nx] = true;
+                            queue.push([nx, ny]);
+                        }
+                    }
+                }
+                
+                // 填充未连通的区域
+                for (let y = 1; y < this.height - 1; y++) {
+                    for (let x = 1; x < this.width - 1; x++) {
+                        if (this.grid[y][x] === 0 && !visited[y][x]) {
+                            this.grid[y][x] = 1;
+                        }
+                    }
+                }
+            }
+            
+            getRandomEmptyPosition() {
+                const emptyPositions = [];
+                for (let y = 1; y < this.height - 1; y++) {
+                    for (let x = 1; x < this.width - 1; x++) {
+                        if (this.grid[y][x] === 0) {
+                            emptyPositions.push({x, y});
+                        }
+                    }
+                }
+                
+                if (emptyPositions.length === 0) return null;
+                return emptyPositions[Math.floor(Math.random() * emptyPositions.length)];
+            }
+            
+            isWalkable(x, y) {
+                return x >= 0 && x < this.width && 
+                       y >= 0 && y < this.height && 
+                       this.grid[y][x] === 0;
+            }
+        }
+
+        class Pathfinder {
+            constructor(map) {
+                this.map = map;
+            }
+            
+            findPath(startX, startY, endX, endY) {
+                if (!this.map.isWalkable(endX, endY)) return [];
+                
+                const openSet = [];
+                const closedSet = new Set();
+                const cameFrom = new Map();
+                const gScore = new Map();
+                const fScore = new Map();
+                
+                const startKey = `${startX},${startY}`;
+                const endKey = `${endX},${endY}`;
+                
+                openSet.push({x: startX, y: startY});
+                gScore.set(startKey, 0);
+                fScore.set(startKey, this.heuristic(startX, startY, endX, endY));
+                
+                let iterations = 0;
+                const maxIterations = 10000;
+                
+                while (openSet.length > 0 && iterations < maxIterations) {
+                    iterations++;
+                    
+                    // 找到 f 值最小的节点
+                    let current = openSet[0];
+                    let currentIndex = 0;
+                    
+                    for (let i = 1; i < openSet.length; i++) {
+                        const key = `${openSet[i].x},${openSet[i].y}`;
+                        const currentKey = `${current.x},${current.y}`;
+                        if (fScore.get(key) < fScore.get(currentKey)) {
+                            current = openSet[i];
+                            currentIndex = i;
+                        }
+                    }
+                    
+                    // 到达目标
+                    if (current.x === endX && current.y === endY) {
+                        return this.reconstructPath(cameFrom, current);
+                    }
+                    
+                    openSet.splice(currentIndex, 1);
+                    const currentKey = `${current.x},${current.y}`;
+                    closedSet.add(currentKey);
+                    
+                    // 检查邻居
+                    for (let [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+                        const neighbor = {x: current.x + dx, y: current.y + dy};
+                        const neighborKey = `${neighbor.x},${neighbor.y}`;
+                        
+                        if (!this.map.isWalkable(neighbor.x, neighbor.y) || closedSet.has(neighborKey)) {
+                            continue;
+                        }
+                        
+                        const tentativeGScore = gScore.get(currentKey) + 1;
+                        
+                        if (!openSet.some(n => n.x === neighbor.x && n.y === neighbor.y)) {
+                            openSet.push(neighbor);
+                        } else if (tentativeGScore >= gScore.get(neighborKey)) {
+                            continue;
+                        }
+                        
+                        cameFrom.set(neighborKey, current);
+                        gScore.set(neighborKey, tentativeGScore);
+                        fScore.set(neighborKey, tentativeGScore + this.heuristic(neighbor.x, neighbor.y, endX, endY));
+                    }
+                }
+                
+                return [];
+            }
+            
+            heuristic(x1, y1, x2, y2) {
+                return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+            }
+            
+            reconstructPath(cameFrom, current) {
+                const path = [current];
+                const currentKey = `${current.x},${current.y}`;
+                
+                while (cameFrom.has(`${current.x},${current.y}`)) {
+                    current = cameFrom.get(`${current.x},${current.y}`);
+                    path.unshift(current);
+                }
+                
+                return path;
+            }
+        }
+
+        class Entity {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type;
+                this.alive = true;
+            }
+            
+            getDistance(other) {
+                return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
+            }
+        }
+
+        class Player extends Entity {
+            constructor(x, y) {
+                super(x, y, 'player');
+                this.hp = 100;
+                this.maxHp = 100;
+                this.attack = 10;
+                this.visionRange = 8;
+                this.exploredTiles = new Set();
+            }
+            
+            takeDamage(damage) {
+                this.hp = Math.max(0, this.hp - damage);
+                if (this.hp === 0) {
+                    this.alive = false;
+                }
+            }
+            
+            heal(amount) {
+                this.hp = Math.min(this.maxHp, this.hp + amount);
+            }
+            
+            increaseAttack(amount) {
+                this.attack += amount;
+            }
+        }
+
+        class Enemy extends Entity {
+            constructor(x, y) {
+                super(x, y, 'enemy');
+                this.hp = 30;
+                this.attack = 5;
+            }
+            
+            takeDamage(damage) {
+                this.hp = Math.max(0, this.hp - damage);
+                if (this.hp === 0) {
+                    this.alive = false;
+                }
+            }
+        }
+
+        class Chest extends Entity {
+            constructor(x, y) {
+                super(x, y, 'chest');
+                this.opened = false;
+            }
+        }
+
+        class Game {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.mapWidth = 50;
+                this.mapHeight = 50;
+                this.cellSize = 12;
+                this.map = null;
+                this.pathfinder = null;
+                this.player = null;
+                this.enemies = [];
+                this.chests = [];
+                this.logger = new Logger('gameLog');
+                this.turn = 0;
+                this.running = false;
+                this.gameSpeed = 200;
+                
+                this.initializeEventListeners();
+                this.reset();
+            }
+            
+            initializeEventListeners() {
+                document.getElementById('startBtn').addEventListener('click', () => this.start());
+                document.getElementById('pauseBtn').addEventListener('click', () => this.pause());
+                document.getElementById('resetBtn').addEventListener('click', () => this.reset());
+                
+                const speedSlider = document.getElementById('speedSlider');
+                speedSlider.addEventListener('input', (e) => {
+                    this.gameSpeed = parseInt(e.target.value);
+                    document.getElementById('speedValue').textContent = `${this.gameSpeed}ms`;
+                });
+            }
+            
+            reset() {
+                this.running = false;
+                this.turn = 0;
+                
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                
+                this.map = new Map(this.mapWidth, this.mapHeight);
+                this.pathfinder = new Pathfinder(this.map);
+                
+                // 生成玩家
+                const playerPos = this.map.getRandomEmptyPosition();
+                this.player = new Player(playerPos.x, playerPos.y);
+                
+                // 生成敌人
+                this.enemies = [];
+                for (let i = 0; i < 10; i++) {
+                    const enemyPos = this.map.getRandomEmptyPosition();
+                    if (enemyPos) {
+                        this.enemies.push(new Enemy(enemyPos.x, enemyPos.y));
+                    }
+                }
+                
+                // 生成宝箱
+                this.chests = [];
+                for (let i = 0; i < 5; i++) {
+                    const chestPos = this.map.getRandomEmptyPosition();
+                    if (chestPos) {
+                        this.chests.push(new Chest(chestPos.x, chestPos.y));
+                    }
+                }
+                
+                this.logger.clear();
+                this.logger.logTurn(`游戏开始！玩家生成在 (${this.player.x}, ${this.player.y})`);
+                this.logger.log(`地图生成完成，包含 ${this.enemies.length} 个敌人和 ${this.chests.length} 个宝箱`);
+                
+                this.updateStats();
+                this.render();
+            }
+            
+            start() {
+                if (this.running) return;
+                
+                this.running = true;
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('pauseBtn').disabled = false;
+                
+                this.gameLoop();
+            }
+            
+            pause() {
+                this.running = false;
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+            }
+            
+            async gameLoop() {
+                while (this.running && this.player.alive) {
+                    this.turn++;
+                    this.executeTurn();
+                    this.updateStats();
+                    this.render();
+                    
+                    if (this.enemies.filter(e => e.alive).length === 0 && 
+                        this.chests.filter(c => !c.opened).length === 0) {
+                        this.logger.logTurn(`游戏胜利！所有敌人和宝箱都已清除！`);
+                        this.running = false;
+                        document.getElementById('startBtn').disabled = false;
+                        document.getElementById('pauseBtn').disabled = true;
+                        break;
+                    }
+                    
+                    await new Promise(resolve => setTimeout(resolve, this.gameSpeed));
+                }
+                
+                if (!this.player.alive) {
+                    this.logger.logCombat(`玩家死亡！游戏结束。`);
+                    this.running = false;
+                    document.getElementById('startBtn').disabled = false;
+                    document.getElementById('pauseBtn').disabled = true;
+                }
+            }
+            
+            executeTurn() {
+                // 更新玩家视野
+                this.updateVision();
+                
+                // AI 决策树
+                const decision = this.makeDecision();
+                
+                if (decision.action === 'attack') {
+                    this.combat(decision.target);
+                } else if (decision.action === 'move') {
+                    this.movePlayer(decision.path);
+                } else if (decision.action === 'explore') {
+                    this.explore();
+                }
+            }
+            
+            updateVision() {
+                for (let dy = -this.player.visionRange; dy <= this.player.visionRange; dy++) {
+                    for (let dx = -this.player.visionRange; dx <= this.player.visionRange; dx++) {
+                        const x = this.player.x + dx;
+                        const y = this.player.y + dy;
+                        
+                        if (x >= 0 && x < this.mapWidth && y >= 0 && y < this.mapHeight) {
+                            const distance = Math.abs(dx) + Math.abs(dy);
+                            if (distance <= this.player.visionRange) {
+                                this.player.exploredTiles.add(`${x},${y}`);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            makeDecision() {
+                // 寻找视野内的敌人
+                const visibleEnemies = this.enemies.filter(e => 
+                    e.alive && this.getDistance(this.player, e) <= this.player.visionRange
+                );
+                
+                if (visibleEnemies.length > 0) {
+                    // 优先攻击最近的敌人
+                    visibleEnemies.sort((a, b) => this.getDistance(this.player, a) - this.getDistance(this.player, b));
+                    const nearestEnemy = visibleEnemies[0];
+                    
+                    if (this.getDistance(this.player, nearestEnemy) === 1) {
+                        return {action: 'attack', target: nearestEnemy};
+                    } else {
+                        const path = this.pathfinder.findPath(
+                            this.player.x, this.player.y,
+                            nearestEnemy.x, nearestEnemy.y
+                        );
+                        
+                        if (path.length > 1) {
+                            this.logger.logMove(`发现敌人，A*计算路径长度为 ${path.length}`);
+                            return {action: 'move', path: path.slice(1, 2)};
+                        }
+                    }
+                }
+                
+                // 寻找视野内的宝箱
+                const visibleChests = this.chests.filter(c => 
+                    !c.opened && this.getDistance(this.player, c) <= this.player.visionRange
+                );
+                
+                if (visibleChests.length > 0) {
+                    visibleChests.sort((a, b) => this.getDistance(this.player, a) - this.getDistance(this.player, b));
+                    const nearestChest = visibleChests[0];
+                    
+                    if (this.getDistance(this.player, nearestChest) === 1) {
+                        this.openChest(nearestChest);
+                        return {action: 'wait'};
+                    } else {
+                        const path = this.pathfinder.findPath(
+                            this.player.x, this.player.y,
+                            nearestChest.x, nearestChest.y
+                        );
+                        
+                        if (path.length > 1) {
+                            this.logger.logMove(`发现宝箱，A*计算路径长度为 ${path.length}`);
+                            return {action: 'move', path: path.slice(1, 2)};
+                        }
+                    }
+                }
+                
+                // 探索未探索区域
+                return {action: 'explore'};
+            }
+            
+            explore() {
+                // 找到最近的未探索区域
+                let nearestUnexplored = null;
+                let minDistance = Infinity;
+                
+                for (let y = 0; y < this.mapHeight; y++) {
+                    for (let x = 0; x < this.mapWidth; x++) {
+                        if (this.map.isWalkable(x, y) && !this.player.exploredTiles.has(`${x},${y}`)) {
+                            const distance = Math.abs(this.player.x - x) + Math.abs(this.player.y - y);
+                            if (distance < minDistance) {
+                                minDistance = distance;
+                                nearestUnexplored = {x, y};
+                            }
+                        }
+                    }
+                }
+                
+                if (nearestUnexplored) {
+                    const path = this.pathfinder.findPath(
+                        this.player.x, this.player.y,
+                        nearestUnexplored.x, nearestUnexplored.y
+                    );
+                    
+                    if (path.length > 1) {
+                        this.logger.logMove(`探索未探索区域，A*计算路径长度为 ${path.length}`);
+                        this.movePlayer(path.slice(1, 2));
+                    }
+                }
+            }
+            
+            movePlayer(path) {
+                if (path.length > 0) {
+                    const newPos = path[0];
+                    this.player.x = newPos.x;
+                    this.player.y = newPos.y;
+                    this.logger.logMove(`玩家移动到 (${newPos.x}, ${newPos.y})`);
+                }
+            }
+            
+            combat(enemy) {
+                enemy.takeDamage(this.player.attack);
+                this.logger.logCombat(`玩家攻击敌人，造成 ${this.player.attack} 点伤害`);
+                
+                if (!enemy.alive) {
+                    this.logger.logCombat(`击杀敌人，剩余 HP: ${this.player.hp}`);
+                } else {
+                    this.player.takeDamage(enemy.attack);
+                    this.logger.logCombat(`敌人反击，造成 ${enemy.attack} 点伤害，玩家剩余 HP: ${this.player.hp}`);
+                }
+            }
+            
+            openChest(chest) {
+                chest.opened = true;
+                const bonus = Math.random() < 0.5 ? 'heal' : 'attack';
+                
+                if (bonus === 'heal') {
+                    const healAmount = 20;
+                    this.player.heal(healAmount);
+                    this.logger.logTreasure(`打开宝箱，恢复 ${healAmount} HP，当前 HP: ${this.player.hp}`);
+                } else {
+                    const attackBonus = 5;
+                    this.player.increaseAttack(attackBonus);
+                    this.logger.logTreasure(`打开宝箱，攻击力增加 ${attackBonus}，当前攻击力: ${this.player.attack}`);
+                }
+            }
+            
+            getDistance(entity1, entity2) {
+                return Math.abs(entity1.x - entity2.x) + Math.abs(entity1.y - entity2.y);
+            }
+            
+            updateStats() {
+                document.getElementById('turnCount').textContent = this.turn;
+                document.getElementById('playerHP').textContent = this.player.hp;
+                document.getElementById('playerAttack').textContent = this.player.attack;
+                document.getElementById('enemyCount').textContent = this.enemies.filter(e => e.alive).length;
+                document.getElementById('chestCount').textContent = this.chests.filter(c => !c.opened).length;
+            }
+            
+            render() {
+                this.ctx.fillStyle = '#000';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // 计算视图偏移以保持玩家居中
+                const viewWidth = Math.floor(this.canvas.width / this.cellSize);
+                const viewHeight = Math.floor(this.canvas.height / this.cellSize);
+                const viewX = Math.max(0, Math.min(this.player.x - Math.floor(viewWidth / 2), this.mapWidth - viewWidth));
+                const viewY = Math.max(0, Math.min(this.player.y - Math.floor(viewHeight / 2), this.mapHeight - viewHeight));
+                
+                // 绘制地图
+                for (let y = viewY; y < viewY + viewHeight; y++) {
+                    for (let x = viewX; x < viewX + viewWidth; x++) {
+                        if (x >= 0 && x < this.mapWidth && y >= 0 && y < this.mapHeight) {
+                            const screenX = (x - viewX) * this.cellSize;
+                            const screenY = (y - viewY) * this.cellSize;
+                            
+                            if (this.player.exploredTiles.has(`${x},${y}`)) {
+                                if (this.map.grid[y][x] === 1) {
+                                    this.ctx.fillStyle = '#333';
+                                } else {
+                                    this.ctx.fillStyle = '#fff';
+                                }
+                            } else {
+                                this.ctx.fillStyle = '#111';
+                            }
+                            
+                            this.ctx.fillRect(screenX, screenY, this.cellSize - 1, this.cellSize - 1);
+                        }
+                    }
+                }
+                
+                // 绘制宝箱
+                this.chests.forEach(chest => {
+                    if (!chest.opened && this.player.exploredTiles.has(`${chest.x},${chest.y}`)) {
+                        const screenX = (chest.x - viewX) * this.cellSize;
+                        const screenY = (chest.y - viewY) * this.cellSize;
+                        this.ctx.fillStyle = '#ffd700';
+                        this.ctx.fillRect(screenX + 2, screenY + 2, this.cellSize - 4, this.cellSize - 4);
+                    }
+                });
+                
+                // 绘制敌人
+                this.enemies.forEach(enemy => {
+                    if (enemy.alive && this.player.exploredTiles.has(`${enemy.x},${enemy.y}`)) {
+                        const screenX = (enemy.x - viewX) * this.cellSize;
+                        const screenY = (enemy.y - viewY) * this.cellSize;
+                        this.ctx.fillStyle = '#ff0000';
+                        this.ctx.fillRect(screenX + 1, screenY + 1, this.cellSize - 2, this.cellSize - 2);
+                    }
+                });
+                
+                // 绘制玩家
+                const playerScreenX = (this.player.x - viewX) * this.cellSize;
+                const playerScreenY = (this.player.y - viewY) * this.cellSize;
+                this.ctx.fillStyle = '#00ff00';
+                this.ctx.fillRect(playerScreenX + 1, playerScreenY + 1, this.cellSize - 2, this.cellSize - 2);
+                
+                // 绘制视野范围
+                if (this.turn === 0) {
+                    this.ctx.strokeStyle = 'rgba(0, 255, 0, 0.2)';
+                    this.ctx.lineWidth = 1;
+                    this.ctx.beginPath();
+                    this.ctx.arc(
+                        playerScreenX + this.cellSize / 2,
+                        playerScreenY + this.cellSize / 2,
+                        this.player.visionRange * this.cellSize,
+                        0, Math.PI * 2
+                    );
+                    this.ctx.stroke();
+                }
+            }
+        }
+
+        // 初始化游戏
+        const game = new Game();
+    </script>
+</body>
+</html>

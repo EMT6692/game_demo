@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Game</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <script>
+        console.log("Starting debug test...");
+
+        try {
+            const canvas = document.getElementById('gameCanvas');
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+
+            // Test basic rendering
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, 800, 600);
+            ctx.fillStyle = '#FF0000';
+            ctx.fillRect(100, 100, 50, 50);
+            console.log("Basic rendering works");
+
+            // Test if our game classes can be loaded
+            const TILE_SIZE = 32;
+            console.log("TILE_SIZE defined:", TILE_SIZE);
+
+            // Test simple game object
+            const testGame = {
+                TILE_SIZE: 32,
+                WORLD_WIDTH: 200,
+                WORLD_HEIGHT: 100
+            };
+
+            console.log("Test game object created:", testGame);
+            console.log("TILE_SIZE access:", testGame.TILE_SIZE);
+
+        } catch (error) {
+            console.error("Error in debug test:", error);
+        }
+
+        console.log("Debug test completed");
+    </script>
+</body>
+</html>

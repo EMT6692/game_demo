@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迷你泰拉瑞亚</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI界面 -->
+        <div id="ui">
+            <!-- 玩家状态 -->
+            <div id="playerStats">
+                <div class="stat-bar">
+                    <div class="stat-label">生命值</div>
+                    <div class="health-bar">
+                        <div id="healthFill" class="health-fill"></div>
+                    </div>
+                    <span id="healthText">100/100</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-label">魔力值</div>
+                    <div class="mana-bar">
+                        <div id="manaFill" class="mana-fill"></div>
+                    </div>
+                    <span id="manaText">20/20</span>
+                </div>
+            </div>
+
+            <!-- 背包 -->
+            <div id="inventory" class="panel">
+                <h3>背包</h3>
+                <div id="inventoryGrid" class="inventory-grid"></div>
+            </div>
+
+            <!-- 合成面板 -->
+            <div id="crafting" class="panel">
+                <h3>合成</h3>
+                <div id="craftingGrid" class="crafting-grid"></div>
+                <div id="craftingResult" class="crafting-result"></div>
+            </div>
+
+            <!-- 工具栏 -->
+            <div id="hotbar" class="hotbar">
+                <div id="hotbarSlots" class="hotbar-slots"></div>
+            </div>
+
+            <!-- 控制面板 -->
+            <div id="controls" class="panel controls-panel">
+                <button id="toggleInventory">背包 (E)</button>
+                <button id="toggleCrafting">合成 (C)</button>
+                <button id="saveGame">保存</button>
+                <button id="loadGame">加载</button>
+            </div>
+        </div>
+
+        <!-- 游戏信息 -->
+        <div id="gameInfo">
+            <div id="timeDisplay">白天</div>
+            <div id="position">位置: (0, 0)</div>
+            <div id="selectedBlock">选中: 空气</div>
+        </div>
+
+        <!-- 加载画面 -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="loading-content">
+                <h1>迷你泰拉瑞亚</h1>
+                <div class="loading-bar">
+                    <div id="loadingFill" class="loading-fill"></div>
+                </div>
+                <div id="loadingText">正在生成世界...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏脚本 -->
+    <script src="game.js"></script>
+</body>
+</html>

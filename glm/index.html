@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D沙盒游戏 - 类泰拉瑞亚</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 游戏UI -->
+        <div id="gameUI">
+            <!-- 生命值和状态栏 -->
+            <div id="statusBar">
+                <div class="health-container">
+                    <span class="label">生命值:</span>
+                    <div class="health-bar">
+                        <div class="health-fill" id="healthFill"></div>
+                    </div>
+                    <span class="health-text" id="healthText">100/100</span>
+                </div>
+                <div class="energy-container">
+                    <span class="label">能量:</span>
+                    <div class="energy-bar">
+                        <div class="energy-fill" id="energyFill"></div>
+                    </div>
+                    <span class="energy-text" id="energyText">100/100</span>
+                </div>
+            </div>
+
+            <!-- 物品栏 -->
+            <div id="inventory">
+                <div class="inventory-slot active" data-slot="0">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="1">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="2">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="3">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="4">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="5">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="6">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="7">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="8">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+                <div class="inventory-slot" data-slot="9">
+                    <div class="item-icon"></div>
+                    <div class="item-count"></div>
+                </div>
+            </div>
+
+            <!-- 控制提示 -->
+            <div id="controls">
+                <div class="control-group">
+                    <span>移动:</span> A/D 或 ←/→
+                </div>
+                <div class="control-group">
+                    <span>跳跃:</span> W 或 ↑ 或 空格
+                </div>
+                <div class="control-group">
+                    <span>挖掘:</span> 鼠标左键
+                </div>
+                <div class="control-group">
+                    <span>建造:</span> 鼠标右键
+                </div>
+                <div class="control-group">
+                    <span>物品栏:</span> 1-9 数字键
+                </div>
+            </div>
+        </div>
+
+        <!-- 背包界面（默认隐藏） -->
+        <div id="backpackUI" class="hidden">
+            <div class="backpack-header">
+                <h3>背包</h3>
+                <button id="closeBackpack">✕</button>
+            </div>
+            <div class="backpack-grid">
+                <!-- 背包格子将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 游戏菜单 -->
+        <div id="gameMenu">
+            <h1>2D沙盒游戏</h1>
+            <button id="startGame">开始游戏</button>
+            <button id="continueGame" disabled>继续游戏</button>
+            <div class="game-info">
+                <p>使用鼠标和键盘控制角色</p>
+                <p>挖掘方块、建造建筑、探索世界</p>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="gameOver" class="hidden">
+            <h2>游戏结束</h2>
+            <p id="deathReason">你被击败了！</p>
+            <button id="respawn">复活</button>
+            <button id="backToMenu">返回菜单</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

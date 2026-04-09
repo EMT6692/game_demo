@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰拉瑞亚风格游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div id="stats">
+                <div class="stat">生命值: <span id="health">100</span>/100</div>
+                <div class="stat">魔力值: <span id="mana">50</span>/50</div>
+                <div class="stat">金币: <span id="coins">0</span></div>
+            </div>
+            <div id="inventory">
+                <div class="inventory-slot" data-slot="0">空手</div>
+                <div class="inventory-slot" data-slot="1">木镐</div>
+                <div class="inventory-slot" data-slot="2">木剑</div>
+                <div class="inventory-slot" data-slot="3">火把</div>
+            </div>
+            <div id="controls">
+                <button id="mineBtn">挖掘(W)</button>
+                <button id="buildBtn">建造(E)</button>
+                <button id="attackBtn">攻击(空格)</button>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="hud">
+            <div id="selectedBlock">当前选择: 泥土</div>
+            <div id="time">时间: 白天</div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

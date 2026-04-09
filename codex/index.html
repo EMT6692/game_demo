@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Sandbox Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <div id="inventory"></div>
+    <div id="crafting">
+      <h2>Crafting</h2>
+      <ul id="recipes"></ul>
+    </div>
+  </div>
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="messages" aria-live="polite"></div>
+  <div id="instructions">
+    <strong>Controls:</strong> A/D or ←/→ to move, Space or W to jump, Left click to mine, Right click to place.
+    Number keys select slots. Press C to toggle crafting, E to toggle inventory.
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

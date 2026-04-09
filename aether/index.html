@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether - 泰拉瑞亚风格游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <!-- 热键栏 -->
+            <div id="hotbar">
+                <div class="hotbar-slot" data-slot="0">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="1">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="2">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="3">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="4">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="5">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="6">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="7">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="8">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+                <div class="hotbar-slot" data-slot="9">
+                    <div class="item-icon"></div>
+                    <div class="item-count">1</div>
+                </div>
+            </div>
+
+            <!-- 玩家状态 -->
+            <div id="player-stats">
+                <div class="health-bar">
+                    <div class="health-fill"></div>
+                    <span class="health-text">100/100</span>
+                </div>
+                <div class="mana-bar">
+                    <div class="mana-fill"></div>
+                    <span class="mana-text">20/20</span>
+                </div>
+            </div>
+
+            <!-- 时间显示 -->
+            <div id="time-display">
+                <div class="time-icon">☀️</div>
+                <div class="time-text">12:00</div>
+            </div>
+
+            <!-- 物品栏 -->
+            <div id="inventory" class="hidden">
+                <div class="inventory-header">
+                    <h3>物品栏</h3>
+                    <button id="close-inventory">关闭</button>
+                </div>
+                <div class="inventory-grid">
+                    <!-- 动态生成物品栏格子 -->
+                </div>
+                <div id="crafting-panel">
+                    <h4>合成</h4>
+                    <div class="crafting-recipes">
+                        <!-- 动态生成合成配方 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制提示 -->
+            <div id="controls-help">
+                <div class="control-group">
+                    <h4>移动</h4>
+                    <p>A/D - 左右移动</p>
+                    <p>W/空格 - 跳跃</p>
+                </div>
+                <div class="control-group">
+                    <h4>操作</h4>
+                    <p>左键 - 挖掘/攻击</p>
+                    <p>右键 - 放置方块</p>
+                    <p>E - 打开物品栏</p>
+                    <p>1-9 - 选择物品</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

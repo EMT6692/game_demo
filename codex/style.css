@@ -1,0 +1,124 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101820;
+  color: #f1f1f1;
+  font: 16px/1.4 "Segoe UI", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+#game {
+  border: 2px solid #3a3f58;
+  background: #1a2333;
+}
+
+#hud {
+  width: 960px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#inventory, #crafting {
+  background: rgba(20, 26, 38, 0.85);
+  border: 1px solid #3a3f58;
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+#inventory {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.inventory-slot {
+  background: rgba(12, 16, 24, 0.9);
+  border: 1px solid #2c3247;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  font-size: 0.7rem;
+  text-align: center;
+  padding: 2px;
+}
+
+.inventory-slot.active {
+  border-color: #71c2ff;
+  box-shadow: 0 0 8px rgba(113, 194, 255, 0.6);
+}
+
+.inventory-slot .count {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+#crafting {
+  flex: 1;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+#crafting h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+#crafting li {
+  list-style: none;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  background: rgba(12, 16, 24, 0.7);
+  font-size: 0.8rem;
+}
+
+#crafting li.craftable {
+  border-color: #4a516b;
+  box-shadow: 0 0 6px rgba(74, 139, 255, 0.4);
+}
+
+#crafting li:hover {
+  border-color: #4a516b;
+}
+
+#messages {
+  width: 960px;
+  min-height: 20px;
+  text-align: center;
+  color: #ffe29a;
+  font-size: 0.9rem;
+}
+
+#instructions {
+  width: 960px;
+  font-size: 0.9rem;
+  background: rgba(12, 16, 24, 0.85);
+  border: 1px solid #3a3f58;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hidden {
+  display: none !important;
+}

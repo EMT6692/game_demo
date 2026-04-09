@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迷你泰拉瑞亚 - Mini Terraria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 顶部信息栏 -->
+        <div id="top-bar">
+            <div id="player-stats">
+                <div class="stat">
+                    <span class="stat-label">❤️ 生命:</span>
+                    <div class="stat-bar">
+                        <div id="health-bar" class="bar-fill"></div>
+                    </div>
+                    <span id="health-text">100/100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">⚡ 能量:</span>
+                    <div class="stat-bar">
+                        <div id="energy-bar" class="bar-fill"></div>
+                    </div>
+                    <span id="energy-text">100/100</span>
+                </div>
+            </div>
+            <div id="time-info">
+                <span id="day-night">🌞 白天</span>
+                <span id="time-display">时间: 06:00</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- 右侧UI面板 -->
+        <div id="side-panel">
+            <!-- 物品栏 -->
+            <div id="inventory-panel" class="panel">
+                <h3>📦 物品栏</h3>
+                <div id="inventory-grid"></div>
+            </div>
+
+            <!-- 合成面板 -->
+            <div id="crafting-panel" class="panel">
+                <h3>🔨 合成台</h3>
+                <div id="crafting-recipes"></div>
+            </div>
+
+            <!-- 控制说明 -->
+            <div id="controls-panel" class="panel">
+                <h3>🎮 操作说明</h3>
+                <div class="controls">
+                    <p><strong>移动:</strong> A/D 或 ←/→</p>
+                    <p><strong>跳跃:</strong> W/Space 或 ↑</p>
+                    <p><strong>挖掘/攻击:</strong> 左键点击</p>
+                    <p><strong>放置方块:</strong> 右键点击</p>
+                    <p><strong>切换物品:</strong> 1-6 数字键</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏信息提示 -->
+    <div id="message-container"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

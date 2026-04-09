@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test</title>
+</head>
+<body>
+    <canvas id="testCanvas"></canvas>
+    <script>
+        console.log("Testing basic canvas setup...");
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 800;
+        canvas.height = 600;
+        ctx.fillStyle = '#87CEEB';
+        ctx.fillRect(0, 0, 800, 600);
+        ctx.fillStyle = '#FF0000';
+        ctx.fillRect(100, 100, 50, 50);
+        console.log("Basic test completed");
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    border: 2px solid #4a4a6a;
+    background: #0f0f1f;
+    cursor: crosshair;
+}
+
+#ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+#stats {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.stat {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+#inventory {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.inventory-slot {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #4a4a6a;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.inventory-slot:hover {
+    border-color: #6a6a8a;
+    transform: scale(1.05);
+}
+
+.inventory-slot.selected {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+#controls {
+    display: flex;
+    gap: 5px;
+}
+
+#controls button {
+    padding: 8px 12px;
+    background: #4a4a6a;
+    border: none;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#controls button:hover {
+    background: #6a6a8a;
+}
+
+#controls button:active {
+    background: #2a2a4a;
+}
+
+#hud {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#selectedBlock {
+    margin-bottom: 5px;
+}
+
+/* 方块颜色定义 */
+.block-dirt { background: #8B4513; }
+.block-stone { background: #696969; }
+.block-wood { background: #8B4513; }
+.block-leaf { background: #228B22; }
+.block-water { background: #1E90FF; }
+.block-lava { background: #FF4500; }
+.block-coal { background: #2F4F4F; }
+.block-iron { background: #A9A9A9; }
+.block-gold { background: #FFD700; }
+.block-torch { background: #FFA500; }
+
+/* 实体样式 */
+.entity-player { background: #FF6B6B; }
+.entity-enemy { background: #FF0000; }
+.entity-item { background: #FFFF00; }
+
+/* 动画效果 */
+@keyframes mining {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.mining {
+    animation: mining 0.3s ease-in-out;
+}
+
+/* 日夜循环 */
+.daytime {
+    background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+}
+
+.nighttime {
+    background: linear-gradient(to bottom, #191970, #000080);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .inventory-slot {
+        width: 50px;
+        height: 50px;
+        font-size: 10px;
+    }
+}

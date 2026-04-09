@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微型泰拉世界</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="game-container">
+        <section class="ui-panel">
+            <h1>微型泰拉世界</h1>
+            <p class="instructions">
+                操作：A/D 移动，Space 跳跃，Left Shift 冲刺，鼠标左键开采，鼠标右键放置，Q 丢弃，C 打开合成，E 打开背包，Esc 或 P 暂停。
+            </p>
+            <div class="status-bars">
+                <div class="status">
+                    <label>生命值</label>
+                    <div class="bar"><div id="health-bar"></div></div>
+                </div>
+                <div class="status">
+                    <label>体力</label>
+                    <div class="bar"><div id="stamina-bar"></div></div>
+                </div>
+                <div class="status">
+                    <label>时间</label>
+                    <span id="time-label">黎明</span>
+                </div>
+                <div class="status">
+                    <label>天气</label>
+                    <span id="weather-label">晴朗</span>
+                </div>
+            </div>
+            <div id="inventory"></div>
+            <div id="crafting" class="hidden">
+                <h2>合成</h2>
+                <ul id="crafting-list"></ul>
+            </div>
+        </section>
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+        <section id="pause-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>游戏暂停</h2>
+                <p>按 Esc 或 P 继续</p>
+            </div>
+        </section>
+        <section id="message-feed"></section>
+    </main>
+    <footer>
+        <p>提示：世界会在本地存档，可在设置中重置。</p>
+        <button id="reset-btn">删除存档</button>
+    </footer>
+    <script src="game.js"></script>
+</body>
+</html>
